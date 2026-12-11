@@ -2,7 +2,7 @@ import React from "react";
 import EmailIcon from '@mui/icons-material/Email';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import DownloadIcon from '@mui/icons-material/Download';
-import myPhoto from "../assets/images/1000611518.png";
+import myPhoto from "../assets/images/profile.jpg";
 import '../assets/styles/Main.scss';
 
 function Main() {
@@ -30,7 +30,7 @@ function Main() {
           <p style={{ fontWeight: "bold" }}>Technical Program Manager | Jira Governance Specialist </p>
 
           {/* ✅ NEW BUTTON */}
-          <a href="/Sindhu.Y_CV.pdf" download="Sindhu.Y_CV.pdf" className="cv-btn">
+          <a href={`${process.env.PUBLIC_URL}/Sindhu.Y_CV.pdf`} download="Sindhu.Y_CV.pdf" className="cv-btn">
             <DownloadIcon /> Download CV
           </a>
 
