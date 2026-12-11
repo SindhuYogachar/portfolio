@@ -15,7 +15,7 @@ const FadeIn = ({ children, delay = 0 }: any) => {
           }
         });
       },
-      { threshold: 0.2 }
+      { threshold: 0 }
     );
 
     if (domRef.current) observer.observe(domRef.current);
