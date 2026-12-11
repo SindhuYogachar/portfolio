@@ -3,9 +3,11 @@ import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import CssBaseline from '@mui/material/CssBaseline';
+import DarkModeIcon from '@mui/icons-material/DarkMode';
 import Divider from '@mui/material/Divider';
 import Drawer from '@mui/material/Drawer';
 import IconButton from '@mui/material/IconButton';
+import LightModeIcon from '@mui/icons-material/LightMode';
 import List from '@mui/material/List';
 import ListIcon from '@mui/icons-material/List';
 import ListItem from '@mui/material/ListItem';
@@ -25,7 +27,7 @@ const navItems = [
   ['Contact', 'contact']
 ];
 
-function Navigation() {
+function Navigation({ parentToChild, modeChange }: any) {
 
   const [mobileOpen, setMobileOpen] = useState<boolean>(false);
   const [scrolled, setScrolled] = useState<boolean>(false);
@@ -61,22 +63,13 @@ function Navigation() {
 
   /* 📱 Mobile drawer */
   const drawer = (
-    <Box
-      className="navigation-bar-responsive"
-      onClick={handleDrawerToggle}
-      sx={{ textAlign: 'center' }}
-    >
-      <p className="mobile-menu-top">
-        <ListIcon /> Menu
-      </p>
+    <Box className="navigation-bar-responsive" onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
+      <p className="mobile-menu-top"><ListIcon />Menu</p>
       <Divider />
       <List>
         {navItems.map((item) => (
           <ListItem key={item[0]} disablePadding>
-            <ListItemButton
-              sx={{ textAlign: 'center' }}
-              onClick={() => scrollToSection(item[1])}
-            >
+            <ListItemButton sx={{ textAlign: 'center' }} onClick={() => scrollToSection(item[1])}>
               <ListItemText primary={item[0]} />
             </ListItemButton>
           </ListItem>
@@ -95,7 +88,10 @@ function Navigation() {
         id="navigation"
         className={`navbar-fixed-top${scrolled ? ' scrolled' : ''}`}
       >
-        <Toolbar className="navigation-bar">
+        <Toolbar
+          className="navigation-bar"
+          sx={{ display: 'flex' }}   
+        >
 
           {/* 📱 MENU BUTTON */}
           <IconButton
@@ -108,8 +104,13 @@ function Navigation() {
             <MenuIcon />
           </IconButton>
 
-          {/* 💻 DESKTOP MENU */}
-          <Box sx={{ display: { xs: 'none', sm: 'block' }, ml: 'auto' }}>
+          {/* 💻 DESKTOP MENU (RIGHT ALIGNED) */}
+          <Box
+            sx={{
+              display: { xs: 'none', sm: 'block' },
+              marginLeft: 'auto'   /* ✅ pushes to right */
+            }}
+          >
             {navItems.map((item) => (
               <Button
                 key={item[0]}

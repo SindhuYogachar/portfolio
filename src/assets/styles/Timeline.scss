@@ -1,50 +1,41 @@
-/* 🔥 FIX TOP GAP */
-.vertical-timeline {
-    margin-top: 0 !important;
-    padding-top: 10px !important;   // reduced from default
+.vertical-timeline span { color: white; font-family: 'Courier Prime', monospace; }
+
+/* Dark cards */
+.vertical-timeline-element-content {
+    background: #ffffff !important;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.4) !important;
 }
 
-/* 🔥 REMOVE EXTRA GAP FROM FIRST ELEMENT */
-.vertical-timeline-element:first-child {
-    margin-top: 0 !important;
+.vertical-timeline--animate .vertical-timeline-element-content.bounce-in {
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.4) !important;
 }
 
-/* 🔹 TEXT STYLING */
-.vertical-timeline span {
-    color: white;
-    font-family: 'Courier Prime', monospace;
-}
+.vertical-timeline-element-content-arrow { border-right: 7px solid #ffffff !important; }
 
-.vertical-timeline p,
-.vertical-timeline-element p,
-.vertical-timeline-element h3,
-.vertical-timeline-element h4,
-.vertical-timeline-element span {
-    color: rgb(39, 40, 34);
-}
+.vertical-timeline-element p { color: rgba(0, 0, 0, 0.85) !important; }
+.vertical-timeline-element h3 { color: #000000 !important; }
+.vertical-timeline-element h4 { color: rgba(0, 0, 0, 0.7) !important; }
+.vertical-timeline-element span { color: rgba(255, 255, 255, 0.6); }
+.vertical-timeline-element .vertical-timeline-element-date { color: rgba(255, 255, 255, 0.8) !important; }
 
-/* 🔹 DATE TEXT */
-.vertical-timeline-element .vertical-timeline-element-date {
-    color: white;
-}
+.vertical-timeline::before { background: rgb(255, 255, 255) !important; }
 
-/* 🔹 ICON COLOR */
-.svg-inline--fa {
-    color: white;
-}
+.svg-inline--fa { color: white; }
 
-/* 🔥 REDUCE SPACE BETWEEN TIMELINE ITEMS */
-.vertical-timeline-element {
-    margin-bottom: 30px;   // tighter spacing
-}
+/* === RESPONSIVE === */
 
-/* 📱 RESPONSIVE FIX */
 @media screen and (max-width: 1170px) {
     .vertical-timeline-element .vertical-timeline-element-date {
-        color: rgb(39, 40, 34);
+        color: rgba(255, 255, 255, 0.7) !important;
+        padding-top: 6px;
     }
+}
 
-    .vertical-timeline {
-        padding-top: 5px;   // even tighter on mobile
-    }
+@media screen and (max-width: 768px) {
+    .items-container { padding: 5% 5%; }
+}
+
+@media screen and (max-width: 480px) {
+    .items-container h1 { font-size: 1.8em; }
+    .vertical-timeline-element-content { padding: 1em 1.2em !important; }
 }

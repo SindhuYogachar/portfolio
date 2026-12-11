@@ -22,9 +22,14 @@ const Contact = () => {
         <FadeIn delay={0.2}>
           <div className="contact-links">
 
-            <a href="/Sindhu.Y_CV.pdf" download="Sindhu.Y_CV.pdf">
-              <DownloadIcon /> Download CV
-            </a>
+        <a
+  href={process.env.PUBLIC_URL + "/Sindhu.Y_CV.pdf"}
+  target="_blank"
+  rel="noopener noreferrer"
+  
+>
+  ⬇ Download CV
+</a>
 
             <span>•</span>
 

@@ -1,65 +1,110 @@
 .contact-minimal {
-  padding: 50px 0 80px 0;  // 🔥 reduced top gap
+  padding: 50px 15px 80px 15px; /* added side padding */
   text-align: center;
+  width: 100%;
+  box-sizing: border-box;
+}
 
-  .contact-wrapper {
-    max-width: 600px;
-    margin: 0 auto;
+.contact-minimal .contact-wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 10px;
+}
+
+/* 🔥 MAIN BUTTON */
+.contact-minimal .contact-main-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 26px;
+  font-size: 1rem;
+  border-radius: 30px;
+  text-decoration: none;
+
+  background: rgba(255, 255, 255, 0.06);
+  color: #ddd;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+
+  backdrop-filter: blur(6px);
+
+  transition: all 0.3s ease;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+.contact-minimal .contact-main-btn:hover {
+  background: rgba(138, 43, 226, 0.15);
+  border-color: rgba(138, 43, 226, 0.4);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+/* 🔹 SMALL LINKS */
+.contact-minimal .contact-links {
+  margin-top: 18px;
+  font-size: 0.9rem;
+  color: #aaa;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-minimal .contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #aaa;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.contact-minimal .contact-links a:hover {
+  color: #9d4edd;
+}
+
+.contact-minimal .contact-links span {
+  color: #555;
+}
+
+/* ✅ Tablets */
+@media (max-width: 768px) {
+  .contact-minimal {
+    padding: 40px 12px 60px 12px;
   }
 
-  /* 🔥 MAIN BUTTON */
-  .contact-main-btn {
-    display: inline-flex;
-    align-items: center;
+  .contact-minimal .contact-main-btn {
+    font-size: 0.95rem;
+    padding: 10px 22px;
+  }
+
+  .contact-minimal .contact-links {
+    font-size: 0.85rem;
     gap: 10px;
-    padding: 12px 26px;
-    font-size: 1rem;
-    border-radius: 30px;
-    text-decoration: none;
+  }
+}
 
-    background: rgba(255, 255, 255, 0.06);
-    color: #ddd;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-
-    backdrop-filter: blur(6px);
-
-    transition: all 0.3s ease;
+/* ✅ Mobile */
+@media (max-width: 480px) {
+  .contact-minimal {
+    padding: 35px 10px 50px 10px;
   }
 
-  .contact-main-btn:hover {
-    background: rgba(138, 43, 226, 0.15);
-    border-color: rgba(138, 43, 226, 0.4);
-    color: #fff;
-    transform: translateY(-2px);
-  }
-
-  /* 🔹 SMALL LINKS */
-  .contact-links {
-    margin-top: 18px;
+  .contact-minimal .contact-main-btn {
+    width: 100%;              /* full width button */
     font-size: 0.9rem;
-    color: #aaa;
+    padding: 10px 18px;
+  }
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    flex-wrap: wrap;
+  .contact-minimal .contact-links {
+    flex-direction: column;   /* stack links */
+    gap: 8px;
+  }
 
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #aaa;
-      text-decoration: none;
-      transition: all 0.3s ease;
-    }
-
-    a:hover {
-      color: #9d4edd;
-    }
-
-    span {
-      color: #555;
-    }
+  .contact-minimal .contact-links span {
+    display: none;            /* remove separators */
   }
 }

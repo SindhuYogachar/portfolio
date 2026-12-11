@@ -29,10 +29,14 @@ function Main() {
           <h1>Sindhu Y</h1>
           <p style={{ fontWeight: "bold" }}>Technical Program Manager | Jira Governance Specialist </p>
 
-          {/* ✅ NEW BUTTON */}
-          <a href={`${process.env.PUBLIC_URL}/Sindhu.Y_CV.pdf`} download="Sindhu.Y_CV.pdf" className="cv-btn">
-            <DownloadIcon /> Download CV
-          </a>
+    <a
+  href={process.env.PUBLIC_URL + "/Sindhu.Y_CV.pdf"}
+  target="_blank"
+  rel="noopener noreferrer"
+  className="cv-btn"
+>
+  ⬇ Download CV
+</a>
 
          
 

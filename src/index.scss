@@ -1,11 +1,17 @@
+/* === BASE === */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-    "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-    sans-serif;
+  font-family: "Lato", -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    "Ubuntu", "Cantarell", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 1.1rem !important;
+  background-color: #0d1116;
+  overflow-x: hidden;
 }
 
 code {
@@ -13,19 +19,20 @@ code {
   font-size: 1rem !important;
 }
 
+/* === MAIN CONTAINER === */
 .main-container {
   position: relative;
   background-color: #0d1116;
-
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
 }
 
-a {
-  text-decoration: none;
-}
+a { text-decoration: none; }
 
 a:hover {
   color: #5000ca;
-  transition: color .15s ease-in-out,background-color .15s ease-in-out,border-color .15s ease-in-out;
+  transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out;
 }
 
 p, a, h1, h2, h3, h4, h5, label, button {
@@ -33,6 +40,7 @@ p, a, h1, h2, h3, h4, h5, label, button {
   font-family: "Lato", sans-serif;
 }
 
+/* === NAVIGATION === */
 .navigation-bar {
   justify-content: space-between;
   background-color: #0d1116;
@@ -42,20 +50,26 @@ p, a, h1, h2, h3, h4, h5, label, button {
     font-family: "Lato", sans-serif;
     text-transform: initial;
     padding: 6px 10px;
+    color: #ffffff;
   }
 
-  svg {
-    cursor: pointer;
-  }
+  svg { cursor: pointer; color: white; }
 }
 
+/* Mobile drawer dark styling */
 .navigation-bar-responsive {
-  span, p {
-    color: #0d1116;
-    font-family: "Lato", sans-serif;
-  }
+  background-color: #161b22;
+  min-height: 100vh;
+
+  span, p { color: #ffffff !important; font-family: "Lato", sans-serif; }
+  .MuiListItemButton-root:hover { background-color: rgba(80, 0, 202, 0.2); }
+  .MuiDivider-root { border-color: rgba(255, 255, 255, 0.12); }
 }
 
+/* Force dark drawer background */
+.MuiDrawer-paper { background-color: #161b22 !important; }
+
+/* === LAYOUT === */
 .container {
   margin-top: 64px;
   width: 100%;
@@ -68,12 +82,7 @@ p, a, h1, h2, h3, h4, h5, label, button {
 .header-image {
   width: 100%;
   height: 450px;
-
-  img {
-    width: 100%;
-    height: 450px;
-    object-fit: cover;
-  }
+  img { width: 100%; height: 450px; object-fit: cover; }
 }
 
 .mobile-menu-top {
@@ -82,6 +91,8 @@ p, a, h1, h2, h3, h4, h5, label, button {
   align-items: center;
   gap: 5px;
   font-weight: bold;
+  color: white !important;
+  padding: 12px 0;
 }
 
 .items-container {
@@ -90,12 +101,73 @@ p, a, h1, h2, h3, h4, h5, label, button {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  width: 100%;
 }
 
-@media screen {
-  @media (max-width: 768px) {
-    .items-container {
-      padding: 5% 5%;
-    }
+/* === DARK MODE OVERRIDES === */
+.dark-mode {
+  background-color: #0d1116;
+
+  .navigation-bar { background-color: #0d1116; }
+  .about-section { background-image: url("./assets/images/bg-dark.png"); }
+  .skills-container svg { color: white; }
+
+  .chip {
+    background-color: white !important;
+    span { color: rgb(39, 40, 34); }
   }
+
+  .vertical-timeline::before { background-color: rgba(255, 255, 255, 0.15); }
+  .flex-chips .chip-title { color: white; }
+
+  /* MUI TextField dark */
+  .MuiOutlinedInput-root {
+    background-color: #1e2530;
+    color: white;
+    fieldset { border-color: rgba(255, 255, 255, 0.3); }
+    &:hover fieldset { border-color: rgba(255, 255, 255, 0.6); }
+    &.Mui-focused fieldset { border-color: #5000ca; }
+  }
+  .MuiInputLabel-root {
+    color: rgba(255, 255, 255, 0.7);
+    &.Mui-focused { color: #a78bfa; }
+  }
+  .MuiInputBase-input { color: white; }
+  .MuiFormHelperText-root { color: #f87171; }
+}
+
+/* Scrolled navbar blur effect */
+.navbar-fixed-top.scrolled {
+  background-color: rgba(13, 17, 22, 0.95) !important;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* === RESPONSIVE BREAKPOINTS === */
+
+@media screen and (max-width: 1024px) {
+  .items-container { padding: 5% 6%; }
+}
+
+@media screen and (max-width: 900px) {
+  body { font-size: 1rem !important; }
+  .about-section { min-height: 600px !important; }
+}
+
+@media screen and (max-width: 768px) {
+  .items-container { padding: 5% 5%; }
+  .about-section h1 { font-size: 3.5em !important; }
+  .header-image { height: 300px; img { height: 300px; } }
+}
+
+@media screen and (max-width: 480px) {
+  body { font-size: 0.95rem !important; }
+  h1 { font-size: 2em; }
+  h2 { font-size: 1.4em; }
+  .items-container { padding: 8% 4%; }
+  .container { margin-top: 56px; }
+}
+
+@media screen and (max-width: 360px) {
+  .items-container { padding: 8% 3%; }
 }
