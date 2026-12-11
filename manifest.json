@@ -1,5 +1,5 @@
 {
-  "short_name": "Sindhu Y",
+  "short_name": "Sindhu",
   "name": "Sindhu Yogachar Portfolio",
   "icons": [
     {
@@ -19,7 +19,7 @@
     }
   ],
   "start_url": ".",
-  "display": "browser",
+  "display": "standalone",
   "theme_color": "#000000",
   "background_color": "#ffffff"
 }
